@@ -42,7 +42,7 @@ export function ScrollHero() {
   // Frame URL helper
   const getFramePath = (index: number) => {
     const padded = String(index).padStart(3, '0')
-    return `/frames/frame_${padded}.jpg`
+    return `/kettle-and-co/frames/frame_${padded}.jpg`
   }
 
   // Priority-based progressive preloader

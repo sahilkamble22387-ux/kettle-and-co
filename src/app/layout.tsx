@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Kettle & Co. Cafe" }],
   icons: {
-    icon: "/logo-cafe.png",
+    icon: "/kettle-and-co/logo-cafe.png",
   },
   openGraph: {
     title: "Kettle & Co. Cafe | Artisan Coffee & Pastries",

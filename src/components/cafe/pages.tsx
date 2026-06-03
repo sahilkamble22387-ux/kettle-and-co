@@ -41,9 +41,9 @@ export function HomePage({ onNavigate }: { onNavigate: (page: string) => void })
 
 function SignatureShowcase({ onNavigate }: { onNavigate: (page: string) => void }) {
   const signatures = [
-    { name: 'Lavender Honey Latte', desc: 'Floral lavender infusion combined with raw local honey, double espresso, and creamy oat milk.', price: '$7.00', img: '/menu-cappuccino.png', badge: 'Seasonal Special' },
-    { name: 'Artisan Butter Croissant', desc: 'Flaky, golden-brown puff pastry baked fresh daily with cultured French butter.', price: '$4.00', img: '/menu-croissant.png', badge: 'Fresh Baked' },
-    { name: 'Ceremonial Matcha', desc: 'Premium grade Japanese matcha whisked with organic house-made almond milk.', price: '$6.50', img: '/menu-matcha.png', badge: 'Staff Favorite' }
+    { name: 'Lavender Honey Latte', desc: 'Floral lavender infusion combined with raw local honey, double espresso, and creamy oat milk.', price: '$7.00', img: '/kettle-and-co/menu-cappuccino.png', badge: 'Seasonal Special' },
+    { name: 'Artisan Butter Croissant', desc: 'Flaky, golden-brown puff pastry baked fresh daily with cultured French butter.', price: '$4.00', img: '/kettle-and-co/menu-croissant.png', badge: 'Fresh Baked' },
+    { name: 'Ceremonial Matcha', desc: 'Premium grade Japanese matcha whisked with organic house-made almond milk.', price: '$6.50', img: '/kettle-and-co/menu-matcha.png', badge: 'Staff Favorite' }
   ]
 
   return (
@@ -311,7 +311,7 @@ export function AboutPage() {
       {/* Hero banner */}
       <section className="relative py-28 md:py-40 bg-[#1C1917] text-amber-50 overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <img src="/coffee-beans.png" alt="" className="w-full h-full object-cover" />
+          <img src="/kettle-and-co/coffee-beans.png" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#1C1917]/80 to-[#1C1917] " />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -335,7 +335,7 @@ export function AboutPage() {
             <RevealOnScroll>
               <div className="relative">
                 <motion.div className="relative rounded-2xl overflow-hidden shadow-2xl" style={{ y: imgY }}>
-                  <img src="/about-img.png" alt="Barista pouring latte art" className="w-full h-[400px] md:h-[520px] object-cover" />
+                  <img src="/kettle-and-co/about-img.png" alt="Barista pouring latte art" className="w-full h-[400px] md:h-[520px] object-cover" />
                 </motion.div>
                 <motion.div
                   className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 sticker bg-amber-500 text-stone-900 text-xs md:text-sm shadow-lg"
@@ -444,28 +444,28 @@ export function MenuPage() {
 
   const menuItems = {
     coffee: [
-      { name: 'Signature Espresso', desc: 'Bold, rich, and complex — our house blend from Ethiopian & Colombian beans', price: '$4.50', img: '/menu-cappuccino.png', badge: 'Bestseller' },
-      { name: 'Oat Milk Latte', desc: 'Creamy oat milk meets our smooth espresso — the crowd favorite', price: '$6.00', img: '/menu-matcha.png', badge: 'Popular' },
-      { name: 'Cold Brew', desc: 'Steeped for 20 hours, smooth as silk with chocolate undertones', price: '$5.50', img: '/menu-cappuccino.png', badge: '' },
-      { name: 'Matcha Ceremony', desc: 'Ceremonial grade matcha, whisked to perfection with steamed oat milk', price: '$6.50', img: '/menu-matcha.png', badge: 'New' },
-      { name: 'Americano', desc: 'Double shot espresso with hot water — simple, bold, and satisfying', price: '$3.50', img: '/menu-cappuccino.png', badge: '' },
-      { name: 'Cappuccino', desc: 'Equal parts espresso, steamed milk, and velvety foam — Italian classic', price: '$5.00', img: '/menu-cappuccino.png', badge: 'Classic' },
-      { name: 'Pour Over', desc: 'Hand-poured single origin, brewed to order for maximum flavor', price: '$6.00', img: '/menu-cappuccino.png', badge: '' },
-      { name: 'Mocha', desc: 'Rich dark chocolate melted into espresso with steamed milk and cream', price: '$6.50', img: '/menu-matcha.png', badge: '' },
+      { name: 'Signature Espresso', desc: 'Bold, rich, and complex — our house blend from Ethiopian & Colombian beans', price: '$4.50', img: '/kettle-and-co/menu-cappuccino.png', badge: 'Bestseller' },
+      { name: 'Oat Milk Latte', desc: 'Creamy oat milk meets our smooth espresso — the crowd favorite', price: '$6.00', img: '/kettle-and-co/menu-matcha.png', badge: 'Popular' },
+      { name: 'Cold Brew', desc: 'Steeped for 20 hours, smooth as silk with chocolate undertones', price: '$5.50', img: '/kettle-and-co/menu-cappuccino.png', badge: '' },
+      { name: 'Matcha Ceremony', desc: 'Ceremonial grade matcha, whisked to perfection with steamed oat milk', price: '$6.50', img: '/kettle-and-co/menu-matcha.png', badge: 'New' },
+      { name: 'Americano', desc: 'Double shot espresso with hot water — simple, bold, and satisfying', price: '$3.50', img: '/kettle-and-co/menu-cappuccino.png', badge: '' },
+      { name: 'Cappuccino', desc: 'Equal parts espresso, steamed milk, and velvety foam — Italian classic', price: '$5.00', img: '/kettle-and-co/menu-cappuccino.png', badge: 'Classic' },
+      { name: 'Pour Over', desc: 'Hand-poured single origin, brewed to order for maximum flavor', price: '$6.00', img: '/kettle-and-co/menu-cappuccino.png', badge: '' },
+      { name: 'Mocha', desc: 'Rich dark chocolate melted into espresso with steamed milk and cream', price: '$6.50', img: '/kettle-and-co/menu-matcha.png', badge: '' },
     ],
     pastries: [
-      { name: 'Butter Croissant', desc: 'Flaky, golden, and impossibly buttery — baked fresh every morning', price: '$4.00', img: '/menu-croissant.png', badge: 'Fresh Daily' },
-      { name: 'Cinnamon Roll', desc: 'Soft, gooey, with a cream cheese glaze that melts in your mouth', price: '$5.00', img: '/menu-croissant.png', badge: '' },
-      { name: 'Almond Financier', desc: 'French-inspired almond cake, perfectly moist with a delicate crust', price: '$4.50', img: '/menu-croissant.png', badge: "Chef's Pick" },
-      { name: 'Sourdough Toast', desc: 'House-baked sourdough with cultured butter & seasonal jam', price: '$3.50', img: '/menu-croissant.png', badge: '' },
-      { name: 'Banana Bread', desc: 'Moist and warmly spiced, with walnuts and a caramelized top', price: '$4.00', img: '/menu-croissant.png', badge: '' },
-      { name: 'Pain au Chocolat', desc: 'Two bars of dark chocolate wrapped in buttery puff pastry', price: '$4.50', img: '/menu-croissant.png', badge: 'Popular' },
+      { name: 'Butter Croissant', desc: 'Flaky, golden, and impossibly buttery — baked fresh every morning', price: '$4.00', img: '/kettle-and-co/menu-croissant.png', badge: 'Fresh Daily' },
+      { name: 'Cinnamon Roll', desc: 'Soft, gooey, with a cream cheese glaze that melts in your mouth', price: '$5.00', img: '/kettle-and-co/menu-croissant.png', badge: '' },
+      { name: 'Almond Financier', desc: 'French-inspired almond cake, perfectly moist with a delicate crust', price: '$4.50', img: '/kettle-and-co/menu-croissant.png', badge: "Chef's Pick" },
+      { name: 'Sourdough Toast', desc: 'House-baked sourdough with cultured butter & seasonal jam', price: '$3.50', img: '/kettle-and-co/menu-croissant.png', badge: '' },
+      { name: 'Banana Bread', desc: 'Moist and warmly spiced, with walnuts and a caramelized top', price: '$4.00', img: '/kettle-and-co/menu-croissant.png', badge: '' },
+      { name: 'Pain au Chocolat', desc: 'Two bars of dark chocolate wrapped in buttery puff pastry', price: '$4.50', img: '/kettle-and-co/menu-croissant.png', badge: 'Popular' },
     ],
     specials: [
-      { name: 'Lavender Honey Latte', desc: 'Floral lavender syrup + raw honey + espresso — spring in a cup', price: '$7.00', img: '/menu-cappuccino.png', badge: 'Seasonal' },
-      { name: 'Turmeric Golden Milk', desc: 'Warming spices, turmeric, ginger, and cashew milk — pure comfort', price: '$6.50', img: '/menu-matcha.png', badge: 'Wellness' },
-      { name: 'Maple Pecan Mocha', desc: 'Real maple + candied pecans + dark chocolate + espresso = bliss', price: '$7.50', img: '/menu-cappuccino.png', badge: 'Limited' },
-      { name: 'Rose Cardamom Latte', desc: 'Delicate rose water + cardamom + steamed milk — exotic & dreamy', price: '$7.00', img: '/menu-matcha.png', badge: 'New' },
+      { name: 'Lavender Honey Latte', desc: 'Floral lavender syrup + raw honey + espresso — spring in a cup', price: '$7.00', img: '/kettle-and-co/menu-cappuccino.png', badge: 'Seasonal' },
+      { name: 'Turmeric Golden Milk', desc: 'Warming spices, turmeric, ginger, and cashew milk — pure comfort', price: '$6.50', img: '/kettle-and-co/menu-matcha.png', badge: 'Wellness' },
+      { name: 'Maple Pecan Mocha', desc: 'Real maple + candied pecans + dark chocolate + espresso = bliss', price: '$7.50', img: '/kettle-and-co/menu-cappuccino.png', badge: 'Limited' },
+      { name: 'Rose Cardamom Latte', desc: 'Delicate rose water + cardamom + steamed milk — exotic & dreamy', price: '$7.00', img: '/kettle-and-co/menu-matcha.png', badge: 'New' },
     ],
   }
 
@@ -474,7 +474,7 @@ export function MenuPage() {
       {/* Hero */}
       <section className="relative py-28 md:py-40 bg-[#1C1917] text-amber-50 overflow-hidden">
         <div className="absolute inset-0 opacity-15">
-          <img src="/gallery-1.png" alt="" className="w-full h-full object-cover" />
+          <img src="/kettle-and-co/gallery-1.png" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#1C1917]/70 to-[#1C1917]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -555,14 +555,14 @@ export function MenuPage() {
 // ─── GALLERY PAGE ────────────────────────────────────────────────────────
 export function GalleryPage() {
   const images = [
-    { src: '/hero-bg.png', alt: 'Cafe Interior', span: 'md:col-span-2 md:row-span-2', aspect: 'aspect-square md:aspect-auto' },
-    { src: '/about-img.png', alt: 'Latte Art', span: '', aspect: 'aspect-square' },
-    { src: '/gallery-1.png', alt: 'Artisan Pastries', span: 'md:col-span-2', aspect: 'aspect-video' },
-    { src: '/gallery-2.png', alt: 'Vintage Espresso Machine', span: '', aspect: 'aspect-square' },
-    { src: '/gallery-3.png', alt: 'Cozy Reading Corner', span: '', aspect: 'aspect-square' },
-    { src: '/cafe-interior-wide.png', alt: 'Main Dining Area', span: 'md:col-span-2', aspect: 'aspect-video' },
-    { src: '/barista-portrait.png', alt: 'Our Barista', span: '', aspect: 'aspect-square' },
-    { src: '/coffee-beans.png', alt: 'Fresh Roasted Beans', span: '', aspect: 'aspect-square' },
+    { src: '/kettle-and-co/hero-bg.png', alt: 'Cafe Interior', span: 'md:col-span-2 md:row-span-2', aspect: 'aspect-square md:aspect-auto' },
+    { src: '/kettle-and-co/about-img.png', alt: 'Latte Art', span: '', aspect: 'aspect-square' },
+    { src: '/kettle-and-co/gallery-1.png', alt: 'Artisan Pastries', span: 'md:col-span-2', aspect: 'aspect-video' },
+    { src: '/kettle-and-co/gallery-2.png', alt: 'Vintage Espresso Machine', span: '', aspect: 'aspect-square' },
+    { src: '/kettle-and-co/gallery-3.png', alt: 'Cozy Reading Corner', span: '', aspect: 'aspect-square' },
+    { src: '/kettle-and-co/cafe-interior-wide.png', alt: 'Main Dining Area', span: 'md:col-span-2', aspect: 'aspect-video' },
+    { src: '/kettle-and-co/barista-portrait.png', alt: 'Our Barista', span: '', aspect: 'aspect-square' },
+    { src: '/kettle-and-co/coffee-beans.png', alt: 'Fresh Roasted Beans', span: '', aspect: 'aspect-square' },
   ]
 
   return (
@@ -570,7 +570,7 @@ export function GalleryPage() {
       {/* Hero */}
       <section className="relative py-28 md:py-40 bg-[#1C1917] text-amber-50 overflow-hidden">
         <div className="absolute inset-0 opacity-15">
-          <img src="/gallery-3.png" alt="" className="w-full h-full object-cover" />
+          <img src="/kettle-and-co/gallery-3.png" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#1C1917]/70 to-[#1C1917]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -641,7 +641,7 @@ export function ContactPage() {
       {/* Hero */}
       <section className="relative py-28 md:py-40 bg-[#1C1917] text-amber-50 overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <img src="/cafe-interior-wide.png" alt="" className="w-full h-full object-cover" />
+          <img src="/kettle-and-co/cafe-interior-wide.png" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#1C1917]/60 to-[#1C1917]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
