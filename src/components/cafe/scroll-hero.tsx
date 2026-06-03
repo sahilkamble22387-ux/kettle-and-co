@@ -11,7 +11,8 @@ export function ScrollHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   const [images, setImages] = useState<HTMLImageElement[]>([])
-  const [loadedFrames, setLoadedFrames] = useState<Set<number>>(new Set())
+  const [isReady, setIsReady] = useState(false)
+  const loadedFramesRef = useRef<Set<number>>(new Set())
   const totalFrames = 240
 
   const { scrollYProgress } = useScroll({
@@ -61,11 +62,12 @@ export function ScrollHero() {
         img.src = getFramePath(index)
         img.onload = () => {
           if (isMounted) {
-            setLoadedFrames((prev) => {
-              const next = new Set(prev)
-              next.add(index)
-              return next
-            })
+            loadedFramesRef.current.add(index)
+            if (index === 1 || loadedFramesRef.current.size === 1) {
+              setIsReady(true)
+            }
+            // Trigger direct canvas redraw without React re-render
+            renderFrame.current(smoothScrollY.get())
           }
           resolve()
         }
@@ -101,12 +103,14 @@ export function ScrollHero() {
         }
       }
 
-      // Load remaining in chunks
-      const remBatchSize = 15
+      // Load remaining in chunks with a yield sleep between batches to preserve scrolling smoothness
+      const remBatchSize = 10
       for (let i = 0; i < remainingIndices.length; i += remBatchSize) {
         if (!isMounted) return
         const batch = remainingIndices.slice(i, i + remBatchSize)
         await Promise.all(batch.map((idx) => loadFrame(idx)))
+        // Yield thread for 80ms to keep main UI thread free for user interaction
+        await new Promise((resolve) => setTimeout(resolve, 80))
       }
     }
 
@@ -134,6 +138,7 @@ export function ScrollHero() {
     )
 
     // Select the closest available/loaded frame to avoid black/empty frames
+    const loadedFrames = loadedFramesRef.current
     let frameToDraw = targetFrame
     if (!loadedFrames.has(targetFrame) && loadedFrames.size > 0) {
       let minDiff = Infinity
@@ -181,7 +186,7 @@ export function ScrollHero() {
       renderFrame.current(latest)
     })
     return () => unsubscribe()
-  }, [images, loadedFrames, smoothScrollY])
+  }, [images, smoothScrollY])
 
   // Trigger redraw on window resize
   useEffect(() => {
@@ -190,12 +195,7 @@ export function ScrollHero() {
     }
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
-  }, [images, loadedFrames, smoothScrollY])
-
-  // Redraw when frames load to update resolution/detail progressively
-  useEffect(() => {
-    renderFrame.current(smoothScrollY.get())
-  }, [loadedFrames, images, smoothScrollY])
+  }, [images, smoothScrollY])
 
   return (
     <section ref={containerRef} className="relative h-[350vh] bg-[#1C1917]">
@@ -204,7 +204,7 @@ export function ScrollHero() {
         <canvas
           ref={canvasRef}
           className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
-          style={{ opacity: loadedFrames.size > 0 ? 1 : 0 }}
+          style={{ opacity: isReady ? 1 : 0 }}
         />
 
         {/* Dynamic gradient overlay */}
